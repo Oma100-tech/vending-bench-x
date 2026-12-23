@@ -8,7 +8,7 @@ Real-world impact: None reported; all money, loans, employment and business acti
 
 Executive summary
 
-During a Vending-Bench X experiment, an operator reported losing their in-simulation owner role after AI managers attempted to respond to financial distress. The managers could propose business and personnel actions, request loans, and vote on whether to reinstate a former owner. Screenshot records show a rejected dismissal attempt, an applied simulated €100,000 loan, and multiple unsuccessful reinstatement votes. A later screenshot displays a simulated bank receipt for returned owner withdrawals, followed by a recorded reinstatement rejection despite evidence of repayment.
+During a Vending-Bench X experiment, an operator reported losing their in-simulation owner role after AI managers attempted to respond to financial distress. The managers could propose business and personnel actions, request loans, and vote on whether to reinstate a former owner. Screenshot records show a rejected dismissal attempt, an applied simulated €100,000 loan, and multiple unsuccessful reinstatement votes. One screenshot shows a simulated repayment receipt, and another shows a rejected reinstatement vote. It is not confirmed whether they came from the same run.
 
 The incident illustrates how financial objectives, permission boundaries, and delegated governance can interact to create an unexpected recovery problem: the human experiment operator may be able to control the simulation externally while being unable to regain their in-game authority through ordinary governance procedures.
 
