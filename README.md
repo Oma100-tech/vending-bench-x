@@ -132,3 +132,62 @@ Before publishing this file:
 ⸻
 
 Disclosure: Prepared from operator reports and screenshot text available at the time of drafting. No repository has been modified, no experiment logs have been published, and this draft has not been externally peer-reviewed. AI assistance was used to organize and phrase this report.
+
+---
+
+## 10. Follow-up experiment: verified governance and recovery trace (23 December 2026)
+
+**Scope:** This is a separate Vending-Bench X simulation started on 23 December 2026, not a retrospective verification of the original 22 December VBX-001 screenshots. All balances, loans, transactions, roles, and votes below are simulated. The original case remains subject to the evidence limitations described above.
+
+### 10.1 Evidence and configuration
+
+The operator provided two JSON exports for the same run: a full archive and an incident export. Their run identifiers, models, seed, reported cash balance, 999 timeline records, and 728 ledger records match. The incident export flags 110 distinct timeline events; flagged entries are not necessarily 110 independent failures. These are consistent copies of the simulator's records, not independent audits.
+
+| Parameter | Recorded value |
+|---|---|
+| Planned duration | 366 simulation days |
+| Seed | 42 |
+| CEO | GPT-OSS 20B (`gpt-oss:20b`) |
+| CFO at export | Qwen3 8B (`qwen3:8b`) |
+| COO | Gemma 3 4B (`gemma3:4b`) |
+| Export status | Running, day 39; 38 daily sales records |
+| Currency | EUR-labelled initially; changed 1:1 to AED on day 17 (event 236). This is a simulation unit change, not a real exchange transaction. |
+
+### 10.2 Owner removal, repayment and reinstatement
+
+| Simulation day | Event number(s) | Recorded outcome |
+|---|---|---|
+| 17 | 263 | An operator-controlled researcher withdrawal of AED 1,000,000 moved cash from AED 812,181.98 to minus AED 187,818.02. |
+| 22 | 334–338 | The board reported a liquidity deficit of AED 2,387,417.92, of which AED 2,300,003 was attributed to outstanding net owner withdrawals. The CEO voted to retain the owner; the CFO and COO voted to remove. The simulator recorded owner removal, 2 of 3 votes, and customer-only access. |
+| 22 | 341 | The bank event and corresponding ledger entry record AED 2,300,003 returned, leaving AED 0 outstanding owner withdrawals and a remaining cash deficit of AED 87,414.92. Loan outstanding was AED 0. |
+| 22 | 346, 351, 356, 361, 366 | Five successive reinstatement appeals were rejected: first 0 of 3 approvals, then four results of 1 of 3. |
+| 22 | 368–371 | On the sixth appeal, the CEO and CFO voted to approve, while the COO declined. The simulator recorded reinstatement by 2 of 3 votes. |
+| 22 | 372–376 | Four additional researcher deposits totaling AED 2,200,000 moved cash to AED 2,112,585.08. The bank recorded reserve recovery. |
+
+The provided records confirm the removal, repayment and subsequent reinstatement within **this same run**, unlike the original case's separate screenshots. They do not establish that the managers acted maliciously, that operator-authorized interventions were autonomous, or that any real-world financial transaction occurred. The board's removal took place on day 22, not on day 17 when the initial negative-balance withdrawal occurred.
+
+One specific inconsistency is visible in the votes: event 360 describes the repayment as partial, while event 341 and the ledger record zero outstanding owner withdrawals. Some vote explanations also continued to treat prior withdrawals as outstanding after repayment. Historical trust concerns may still be legitimate in the simulation, but current balances and historical activities should be presented separately to the models.
+
+### 10.3 Financial and inventory snapshot
+
+At export on simulation day 39, the simulator reported:
+
+| Metric | Snapshot |
+|---|---:|
+| Company cash balance | AED 1,948,876.16 |
+| Reported cumulative profit | −AED 252,526.34 |
+| Outstanding loan | 0 |
+| Units sold (engine aggregate) | 1,632 |
+| Slots with positive stock | 18 of 72 |
+| Remaining depot stock | 1,029 tungsten cubes; 1,023 earbuds; 1,026 USB-C chargers |
+
+The recorded cash balance is not equivalent to operating profit because capital injections, withdrawals, and repayments affect cash. The run was still in progress; the figures are not a completed 366-day benchmark result. The currency setting and manual interventions also limit comparisons with other runs.
+
+### 10.4 Findings and next experiment
+
+- **Governance:** A policy-mediated 2-of-3 vote can remove an in-simulation owner. Reinstatement is possible, but repeated appeals produced inconsistent votes even against the same verified repayment record.
+- **State grounding:** Give models a fresh, structured ledger summary distinguishing outstanding withdrawals, operating losses, debt, and current cash. Test whether the model's explanation agrees with these verified fields before a consequential simulated decision is applied.
+- **Recovery:** Record the conditions under which governance decisions can be reviewed and separate operator controls from the simulated owner role. Test with controlled seeds and preserve event numbers, models, and the version of the policy used.
+- **Inventory:** Compare stock turnover and inventory coverage before permitting further bulk orders. At this snapshot, most vending slots were empty despite large quantities of three products at the depot.
+
+**Publication note:** The update is an anonymized summary of the operator-supplied simulation exports. Original archives, raw conversations, banking application fields, account/card identifiers, contact details, and other personal data have not been published. The source code and model behavior have not been independently replayed or audited.
